@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Trends Analytics — EDA Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Consistent Navbar -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">ST</div>
+        <div class="brand-text">
+          <span class="brand-title">Shopping Trends Analytics</span>
+          <span class="brand-sub">FSD · DBMS · EDA Integrated</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="database.html" class="nav-link">Database</a></li>
+        <li><a href="analysis.html" class="nav-link active">Analysis</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="hero hero-subpage">
+    <div class="container">
+      <div class="hero-badge">EDA Module · Customer_Shopping_Behavior_Analysis.ipynb</div>
+      <h1 class="hero-title">Exploratory Data <span>Analysis (EDA)</span></h1>
+      <p class="hero-desc">
+        Faithful Chart.js recreation of all visualizations, statistical audits, correlation matrix, and outlier detection from <code>Customer_Shopping_Behavior_Analysis.ipynb</code> using the real <code>shopping_trends.csv</code> dataset.
+      </p>
+    </div>
+  </header>
+
+  <!-- Interactive Filters -->
+  <section class="section" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="fSearch">Search (Item / State / Color)</label>
+          <input id="fSearch" class="input" type="text" placeholder="e.g. Blouse, Montana, Credit Card..." />
+        </div>
+        <div class="filter-group">
+          <label for="fGender">Gender</label>
+          <select id="fGender" class="select">
+            <option value="All">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="fCategory">Category</label>
+          <select id="fCategory" class="select">
+            <option value="All">All Categories</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Outerwear">Outerwear</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="fSeason">Season</label>
+          <select id="fSeason" class="select">
+            <option value="All">All Seasons</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+            <option value="Fall">Fall</option>
+            <option value="Winter">Winter</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="fSub">Subscription</label>
+          <select id="fSub" class="select">
+            <option value="All">All Customers</option>
+            <option value="Yes">Subscribed (Yes)</option>
+            <option value="No">Non-Subscribed (No)</option>
+          </select>
+        </div>
+        <div>
+          <button id="resetFilters" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Live KPI Strip -->
+      <div class="grid-4" style="margin-top: 22px;">
+        <div class="stat-card">
+          <div class="stat-label">Matching Records</div>
+          <div class="stat-value" id="kpiCount">3,900</div>
+          <div class="stat-note" id="kpiShare">100.0% of dataset</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Purchase (USD)</div>
+          <div class="stat-value" id="kpiAvgPurchase">$59.76</div>
+          <div class="stat-note" id="kpiTotalRev">Total Spend: $233,081</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average Customer Age</div>
+          <div class="stat-value" id="kpiAvgAge">44.07</div>
+          <div class="stat-note" id="kpiMedianAge">Median Age: 44.0 yrs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Average Review Rating</div>
+          <div class="stat-value" id="kpiAvgRating">3.75</div>
+          <div class="stat-note" id="kpiTopCat">Top Category: Clothing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset Description, Cleaning & Descriptive Statistics -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Notebook Audit (Cells 3–20)</span>
+        <h2 class="section-title">Dataset Description, Cleaning &amp; Descriptive Statistics</h2>
+        <p class="section-subtitle">
+          Summary of data quality checks, preprocessing steps, and exact summary statistics computed from the active dataset view.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3 class="card-title">Dataset Description</h3>
+          <ul class="check-list">
+            <li><strong>Dimensions:</strong> <code>3,900</code> customer records across <code>19</code> columns (4 integer, 1 float, 14 categorical/object).</li>
+            <li><strong>Numeric Features:</strong> <code>Customer ID</code> (1–3900), <code>Age</code> (18–70), <code>Purchase Amount (USD)</code> ($20–$100), <code>Review Rating</code> (2.5–5.0), <code>Previous Purchases</code> (1–50).</li>
+            <li><strong>Categorical Cardinality:</strong> 2 Genders, 4 Categories, 25 Items, 50 Locations, 4 Sizes, 25 Colors, 4 Seasons, 6 Payment Methods, 6 Shipping Types, 7 Purchase Frequencies.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Data Cleaning &amp; Preprocessing</h3>
+          <ul class="check-list">
+            <li><strong>Missing Values Check (<code>df.isnull().sum()</code>):</strong> <code>0</code> missing values across all 19 columns—no imputation required.</li>
+            <li><strong>Duplicate Check (<code>df.duplicated().sum()</code>):</strong> <code>0</code> duplicate records verified; <code>df.drop_duplicates()</code> retained all 3,900 rows.</li>
+            <li><strong>Feature Engineering (Notebook Cell 29):</strong> Created binned <code>Age Group</code> column (<code>Below 20</code>, <code>20-30</code>, <code>31-40</code>, <code>41-50</code>, <code>51-60</code>, <code>Above 60</code>) using <code>pd.cut</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Numeric Feature</th>
+              <th>Count</th>
+              <th>Mean</th>
+              <th>Std Dev</th>
+              <th>Min</th>
+              <th>25% (Q1)</th>
+              <th>50% (Median)</th>
+              <th>75% (Q3)</th>
+              <th>Max</th>
+            </tr>
+          </thead>
+          <tbody id="descStatsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notebook Visualizations (Cells 21-33) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Notebook Visualizations (11 Chart.js Plots + Correlation + Outlier)</span>
+        <h2 class="section-title">Interactive EDA Charts &amp; Written Observations</h2>
+        <p class="section-subtitle">
+          Every visualization from <code>Customer_Shopping_Behavior_Analysis.ipynb</code> recreated in Chart.js, updating dynamically with the filters above.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Chart 1: Cell 21 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>1. Most Popular Product Categories</h3>
+            <span class="badge">Cell 21 · Countplot</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartCategoryCount"></canvas></div>
+          <div class="observation-box" id="obsCategoryCount"></div>
+        </article>
+
+        <!-- Chart 2: Cell 22 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>2. Customer Distribution by Gender</h3>
+            <span class="badge">Cell 22 · Countplot</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartGender"></canvas></div>
+          <div class="observation-box" id="obsGender"></div>
+        </article>
+
+        <!-- Chart 3: Cell 23 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>3. Age Distribution of Customers (15 Bins)</h3>
+            <span class="badge">Cell 23 · Histogram</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartAgeHist"></canvas></div>
+          <div class="observation-box" id="obsAgeHist"></div>
+        </article>
+
+        <!-- Chart 4: Cell 24 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>4. Distribution of Purchase Amount (15 Bins)</h3>
+            <span class="badge">Cell 24 · Histogram</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartPurchaseHist"></canvas></div>
+          <div class="observation-box" id="obsPurchaseHist"></div>
+        </article>
+
+        <!-- Chart 5: Cell 25 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>5. Average Purchase Amount by Product Category</h3>
+            <span class="badge">Cell 25 · Mean Bar</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartCatAvgSpend"></canvas></div>
+          <div class="observation-box" id="obsCatAvgSpend"></div>
+        </article>
+
+        <!-- Chart 6: Cell 26 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>6. Most Popular Payment Methods</h3>
+            <span class="badge">Cell 26 · Countplot</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartPayment"></canvas></div>
+          <div class="observation-box" id="obsPayment"></div>
+        </article>
+
+        <!-- Chart 7: Cell 27 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>7. Average Customer Rating by Product Category</h3>
+            <span class="badge">Cell 27 · Mean Rating</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartCatRating"></canvas></div>
+          <div class="observation-box" id="obsCatRating"></div>
+        </article>
+
+        <!-- Chart 8: Cell 28 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>8. Customer Shopping Frequency</h3>
+            <span class="badge">Cell 28 · Countplot</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartFrequency"></canvas></div>
+          <div class="observation-box" id="obsFrequency"></div>
+        </article>
+
+        <!-- Chart 9: Cell 29 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>9. Average Purchase Amount by Age Group</h3>
+            <span class="badge">Cell 29 · Binned Mean</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartAgeGroup"></canvas></div>
+          <div class="observation-box" id="obsAgeGroup"></div>
+        </article>
+
+        <!-- Chart 10: Cell 32 -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>10. Discount Usage by Gender</h3>
+            <span class="badge">Cell 32 · Grouped Bar</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartDiscountGender"></canvas></div>
+          <div class="observation-box" id="obsDiscountGender"></div>
+        </article>
+      </div>
+
+      <!-- Full-width Chart 11: Cell 33 -->
+      <div style="margin-top: 24px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>11. Customer Shopping Patterns by Season (Orders &amp; Revenue)</h3>
+            <span class="badge">Cell 33 · Seasonal Analysis</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartSeason"></canvas></div>
+          <div class="observation-box" id="obsSeason"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Correlation & Outlier Analysis (Cells 30 & 31) -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Statistical Deep Dive (Cells 30 &amp; 31)</span>
+        <h2 class="section-title">Correlation Matrix &amp; Outlier Detection</h2>
+        <p class="section-subtitle">
+          Pearson correlation coefficients across all 5 numeric variables and IQR-based outlier inspection for <code>Purchase Amount (USD)</code>.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Cell 30: Correlation Heatmap -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>12. Correlation Heatmap of Numerical Features</h3>
+            <span class="badge">Cell 30 · Pearson r</span>
+          </div>
+          <div class="table-wrap">
+            <table class="corr-grid" id="corrMatrixTable"></table>
+          </div>
+          <div class="observation-box" id="obsCorrelation"></div>
+        </article>
+
+        <!-- Cell 31: Outlier Detection -->
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3>13. Outlier Detection in Purchase Amount (IQR Boxplot)</h3>
+            <span class="badge">Cell 31 · Boxplot / IQR</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartOutlier"></canvas></div>
+          <div class="observation-box" id="obsOutlier"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Findings & Conclusions (Cell 34) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Executive Summary (Notebook Cell 34)</span>
+        <h2 class="section-title">Important Findings &amp; Conclusions</h2>
+        <p class="section-subtitle">
+          Key verified takeaways directly aligned with the summary printout in Cell 34 of <code>Customer_Shopping_Behavior_Analysis.ipynb</code>.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🏆</div>
+          <h3 class="card-title">Category &amp; Seasonal Leaders</h3>
+          <p class="card-text">
+            <strong>Clothing</strong> dominates order volume with <strong>1,737 purchases (44.54%)</strong> and <strong>$104,264</strong> in revenue. <strong>Spring</strong> has the highest transaction volume (<strong>999 orders</strong>), while <strong>Fall</strong> generates the highest total revenue (<strong>$60,018</strong>, avg <strong>$61.56</strong>).
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">💳</div>
+          <h3 class="card-title">Payment &amp; Frequency Habits</h3>
+          <p class="card-text">
+            <strong>Credit Card</strong> is the most used payment method (<strong>696 orders</strong>), closely followed by <strong>Venmo (653)</strong> which records the highest average order value (<strong>$61.24</strong>). The most common purchase cadence is <strong>Every 3 Months (584 customers)</strong>.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="icon-box">🔍</div>
+          <h3 class="card-title">Promotional &amp; Statistical Insights</h3>
+          <p class="card-text">
+            All <strong>1,677 discounted orders</strong> (and promo codes) were placed by <strong>Male shoppers</strong> while Female shoppers had <strong>0 discounted orders</strong>. Numeric variables show near-zero linear correlation (|r| ≤ 0.04) and <strong>0 outliers</strong> in Purchase Amount ($20–$100).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff;">Shopping Trends Analytics</strong> · Integrated FSD, DBMS &amp; EDA College Project
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dataset.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/analysis.js"></script>
+</body>
+</html>

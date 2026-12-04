@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Trends Analytics — DBMS &amp; SQL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Consistent Navbar -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">ST</div>
+        <div class="brand-text">
+          <span class="brand-title">Shopping Trends Analytics</span>
+          <span class="brand-sub">FSD · DBMS · EDA Integrated</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="database.html" class="nav-link active">Database</a></li>
+        <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="hero hero-subpage">
+    <div class="container">
+      <div class="hero-badge">DBMS Module · Relational Modeling &amp; SQL</div>
+      <h1 class="hero-title">Database Design &amp; <span>3NF Normalization</span></h1>
+      <p class="hero-desc">
+        Complete relational database design derived from <code>shopping_trends.csv</code> (3,900 records): ER diagram, keys, functional dependencies, 1NF–3NF normalization, searchable normalized tables, and 6 live SQL queries executed against the actual dataset.
+      </p>
+    </div>
+  </header>
+
+  <!-- 1. ER Diagram -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Conceptual Design</span>
+        <h2 class="section-title">Entity-Relationship (ER) Diagram</h2>
+        <p class="section-subtitle">
+          A 6-entity normalized schema eliminating the transitive dependency <code>Item Purchased → Category</code> and redundant promotional flags present in the flat CSV.
+        </p>
+      </div>
+
+      <div class="er-canvas">
+        <svg class="er-svg" viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Entity Relationship Diagram for Shopping Trends Database">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+            </marker>
+          </defs>
+
+          <!-- Relationship Connector Lines -->
+          <!-- CUSTOMERS 1:N TRANSACTIONS -->
+          <line x1="230" y1="115" x2="355" y2="165" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="275" y="128" fill="#2563eb" font-size="12" font-weight="700">1 : N (places)</text>
+
+          <!-- PAYMENT_METHODS 1:N TRANSACTIONS -->
+          <line x1="230" y1="315" x2="355" y2="255" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="262" y="305" fill="#2563eb" font-size="12" font-weight="700">1 : N (paid via)</text>
+
+          <!-- ITEMS 1:N TRANSACTIONS -->
+          <line x1="740" y1="115" x2="625" y2="165" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="648" y="128" fill="#2563eb" font-size="12" font-weight="700">1 : N (includes)</text>
+
+          <!-- CATEGORIES 1:N ITEMS -->
+          <line x1="845" y1="265" x2="845" y2="195" stroke="#10b981" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="855" y="235" fill="#059669" font-size="12" font-weight="700">1 : N (groups)</text>
+
+          <!-- SHIPPING_TYPES 1:N TRANSACTIONS -->
+          <line x1="620" y1="350" x2="515" y2="305" stroke="#3b82f6" stroke-width="2.2" marker-end="url(#arrow)" />
+          <text x="560" y="346" fill="#2563eb" font-size="12" font-weight="700">1 : N (shipped by)</text>
+
+          <!-- Entity: CUSTOMERS -->
+          <g transform="translate(20,25)">
+            <rect width="210" height="175" rx="12" fill="#0b1938" stroke="#3b82f6" stroke-width="2" />
+            <rect width="210" height="36" rx="12" fill="#1d4ed8" />
+            <text x="14" y="23" fill="#ffffff" font-size="13" font-weight="700">CUSTOMERS</text>
+            <text x="14" y="58" fill="#fbbf24" font-size="12" font-family="monospace">PK customer_id</text>
+            <text x="14" y="78" fill="#e2e8f0" font-size="12" font-family="monospace">   age, gender</text>
+            <text x="14" y="98" fill="#e2e8f0" font-size="12" font-family="monospace">   location (US State)</text>
+            <text x="14" y="118" fill="#e2e8f0" font-size="12" font-family="monospace">   subscription_status</text>
+            <text x="14" y="138" fill="#e2e8f0" font-size="12" font-family="monospace">   previous_purchases</text>
+            <text x="14" y="158" fill="#e2e8f0" font-size="12" font-family="monospace">   purchase_frequency</text>
+          </g>
+
+          <!-- Entity: PAYMENT_METHODS -->
+          <g transform="translate(20,245)">
+            <rect width="210" height="125" rx="12" fill="#0b1938" stroke="#3b82f6" stroke-width="2" />
+            <rect width="210" height="36" rx="12" fill="#1d4ed8" />
+            <text x="14" y="23" fill="#ffffff" font-size="13" font-weight="700">PAYMENT_METHODS</text>
+            <text x="14" y="60" fill="#fbbf24" font-size="12" font-family="monospace">PK payment_method_id</text>
+            <text x="14" y="82" fill="#e2e8f0" font-size="12" font-family="monospace">UK method_name</text>
+            <text x="14" y="104" fill="#94a3b8" font-size="11" font-family="monospace">(Credit Card, Venmo...)</text>
+          </g>
+
+          <!-- Entity: TRANSACTIONS (Central Fact Table) -->
+          <g transform="translate(355,60)">
+            <rect width="270" height="245" rx="12" fill="#0b1938" stroke="#38bdf8" stroke-width="2.5" />
+            <rect width="270" height="38" rx="12" fill="#0284c7" />
+            <text x="14" y="24" fill="#ffffff" font-size="13" font-weight="700">TRANSACTIONS</text>
+            <text x="14" y="60" fill="#fbbf24" font-size="12" font-family="monospace">PK transaction_id</text>
+            <text x="14" y="80" fill="#c4b5fd" font-size="12" font-family="monospace">FK customer_id</text>
+            <text x="14" y="100" fill="#c4b5fd" font-size="12" font-family="monospace">FK item_id</text>
+            <text x="14" y="120" fill="#c4b5fd" font-size="12" font-family="monospace">FK payment_method_id</text>
+            <text x="14" y="140" fill="#c4b5fd" font-size="12" font-family="monospace">FK shipping_type_id</text>
+            <text x="14" y="160" fill="#e2e8f0" font-size="12" font-family="monospace">   purchase_amount_usd</text>
+            <text x="14" y="180" fill="#e2e8f0" font-size="12" font-family="monospace">   size, color, season</text>
+            <text x="14" y="200" fill="#e2e8f0" font-size="12" font-family="monospace">   review_rating</text>
+            <text x="14" y="220" fill="#e2e8f0" font-size="12" font-family="monospace">   discount_applied</text>
+          </g>
+
+          <!-- Entity: ITEMS -->
+          <g transform="translate(740,35)">
+            <rect width="215" height="160" rx="12" fill="#0b1938" stroke="#3b82f6" stroke-width="2" />
+            <rect width="215" height="36" rx="12" fill="#1d4ed8" />
+            <text x="14" y="23" fill="#ffffff" font-size="13" font-weight="700">ITEMS</text>
+            <text x="14" y="60" fill="#fbbf24" font-size="12" font-family="monospace">PK item_id</text>
+            <text x="14" y="82" fill="#e2e8f0" font-size="12" font-family="monospace">UK item_name</text>
+            <text x="14" y="104" fill="#c4b5fd" font-size="12" font-family="monospace">FK category_id</text>
+            <text x="14" y="128" fill="#94a3b8" font-size="11" font-family="monospace">(25 unique products)</text>
+          </g>
+
+          <!-- Entity: CATEGORIES -->
+          <g transform="translate(740,265)">
+            <rect width="215" height="125" rx="12" fill="#0b1938" stroke="#10b981" stroke-width="2" />
+            <rect width="215" height="36" rx="12" fill="#059669" />
+            <text x="14" y="23" fill="#ffffff" font-size="13" font-weight="700">CATEGORIES</text>
+            <text x="14" y="60" fill="#fbbf24" font-size="12" font-family="monospace">PK category_id</text>
+            <text x="14" y="82" fill="#e2e8f0" font-size="12" font-family="monospace">UK category_name</text>
+            <text x="14" y="104" fill="#94a3b8" font-size="11" font-family="monospace">(Clothing, Accessories...)</text>
+          </g>
+
+          <!-- Entity: SHIPPING_TYPES -->
+          <g transform="translate(460,335)">
+            <rect width="220" height="85" rx="12" fill="#0b1938" stroke="#3b82f6" stroke-width="2" />
+            <rect width="220" height="32" rx="12" fill="#1d4ed8" />
+            <text x="14" y="21" fill="#ffffff" font-size="12.5" font-weight="700">SHIPPING_TYPES</text>
+            <text x="14" y="54" fill="#fbbf24" font-size="12" font-family="monospace">PK shipping_type_id</text>
+            <text x="14" y="73" fill="#e2e8f0" font-size="12" font-family="monospace">UK shipping_name (6 types)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Entities, Keys & Relational Schema -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Logical Schema</span>
+        <h2 class="section-title">Entities, Primary Keys, Foreign Keys &amp; Relational Schema</h2>
+        <p class="section-subtitle">
+          Formal relational mapping with explicit primary keys (<span class="badge badge-pk">PK</span>), foreign keys (<span class="badge badge-fk">FK</span>), and candidate keys.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="card">
+          <h3 class="card-title">Relational Schema Notation</h3>
+          <div class="code-block schema-block" style="margin-top: 12px;">
+CATEGORIES(<span style="color:#fbbf24"><u>category_id</u></span>, category_name)<br/>
+ITEMS(<span style="color:#fbbf24"><u>item_id</u></span>, item_name, <span style="color:#c4b5fd">category_id*</span>)<br/>
+PAYMENT_METHODS(<span style="color:#fbbf24"><u>payment_method_id</u></span>, method_name)<br/>
+SHIPPING_TYPES(<span style="color:#fbbf24"><u>shipping_type_id</u></span>, shipping_name)<br/>
+CUSTOMERS(<span style="color:#fbbf24"><u>customer_id</u></span>, age, gender, location, subscription_status, previous_purchases, <span style="color:#c4b5fd">preferred_payment_id*</span>, frequency_of_purchases)<br/>
+TRANSACTIONS(<span style="color:#fbbf24"><u>transaction_id</u></span>, <span style="color:#c4b5fd">customer_id*</span>, <span style="color:#c4b5fd">item_id*</span>, purchase_amount_usd, size, color, season, review_rating, <span style="color:#c4b5fd">payment_method_id*</span>, <span style="color:#c4b5fd">shipping_type_id*</span>, discount_applied)
+          </div>
+          <p class="card-text" style="margin-top: 12px; font-size: 0.85rem;">
+            Underlined = Primary Key (PK) · Asterisk (*) = Foreign Key (FK).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Candidate Keys &amp; Functional Dependencies</h3>
+          <ul class="check-list">
+            <li><strong>Candidate Keys:</strong> In the raw CSV, <code>Customer ID</code> (values 1–3900) is the minimal unique identifier (Candidate Key &amp; Primary Key). In normalized tables, <code>item_name</code> (25 items), <code>category_name</code> (4 categories), <code>method_name</code> (6 methods), and <code>shipping_name</code> (6 shipping modes) are alternate candidate keys.</li>
+            <li><strong>Key FD (Transitive):</strong> <code>item_purchased → category</code> holds with <strong>0 exceptions</strong> across all 3,900 rows (verified: 25 unique items map to 25 unique item-category pairs).</li>
+            <li><strong>Redundant FD:</strong> <code>discount_applied ↔ promo_code_used</code> is <strong>100% identical</strong> across all 3,900 rows (1,677 Yes / 2,223 No), so <code>promo_code_used</code> is removed in 3NF.</li>
+            <li><strong>Customer FD:</strong> <code>customer_id → age, gender, location, subscription_status, previous_purchases, preferred_payment, frequency</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Table (Entity)</th>
+              <th>Row Count</th>
+              <th>Primary Key (PK)</th>
+              <th>Foreign Keys (FK)</th>
+              <th>Attributes &amp; Data Types</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CATEGORIES</strong></td>
+              <td>4</td>
+              <td><span class="badge badge-pk">category_id (INT)</span></td>
+              <td>—</td>
+              <td><code>category_name VARCHAR(30) UNIQUE</code></td>
+            </tr>
+            <tr>
+              <td><strong>ITEMS</strong></td>
+              <td>25</td>
+              <td><span class="badge badge-pk">item_id (INT)</span></td>
+              <td><span class="badge badge-fk">category_id → CATEGORIES</span></td>
+              <td><code>item_name VARCHAR(40) UNIQUE</code></td>
+            </tr>
+            <tr>
+              <td><strong>PAYMENT_METHODS</strong></td>
+              <td>6</td>
+              <td><span class="badge badge-pk">payment_method_id (INT)</span></td>
+              <td>—</td>
+              <td><code>method_name VARCHAR(30) UNIQUE</code></td>
+            </tr>
+            <tr>
+              <td><strong>SHIPPING_TYPES</strong></td>
+              <td>6</td>
+              <td><span class="badge badge-pk">shipping_type_id (INT)</span></td>
+              <td>—</td>
+              <td><code>shipping_name VARCHAR(30) UNIQUE</code></td>
+            </tr>
+            <tr>
+              <td><strong>CUSTOMERS</strong></td>
+              <td>3,900</td>
+              <td><span class="badge badge-pk">customer_id (INT)</span></td>
+              <td><span class="badge badge-fk">preferred_payment_id → PAYMENT_METHODS</span></td>
+              <td><code>age INT, gender VARCHAR(10), location VARCHAR(40), subscription_status CHAR(3), previous_purchases INT, frequency_of_purchases VARCHAR(25)</code></td>
+            </tr>
+            <tr>
+              <td><strong>TRANSACTIONS</strong></td>
+              <td>3,900</td>
+              <td><span class="badge badge-pk">transaction_id (INT)</span></td>
+              <td><span class="badge badge-fk">customer_id, item_id, payment_method_id, shipping_type_id</span></td>
+              <td><code>purchase_amount_usd DECIMAL(8,2), size VARCHAR(5), color VARCHAR(25), season VARCHAR(15), review_rating DECIMAL(3,1), discount_applied CHAR(3)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 1NF, 2NF, 3NF Normalization & Relationships -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Normalization Walkthrough</span>
+        <h2 class="section-title">Step-by-Step Normalization (1NF → 2NF → 3NF)</h2>
+        <p class="section-subtitle">
+          Switch through the normalization stages below for a clear, viva-ready explanation of how the flat CSV transforms into 3NF.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="nf1" type="button">1NF — First Normal Form</button>
+        <button class="tab-btn" data-tab="nf2" type="button">2NF — Second Normal Form</button>
+        <button class="tab-btn" data-tab="nf3" type="button">3NF — Third Normal Form</button>
+        <button class="tab-btn" data-tab="rel" type="button">Database Relationships Explained</button>
+      </div>
+
+      <div id="nf1" class="tab-panel active card">
+        <h3 class="card-title">1NF: Atomic Attributes &amp; Unique Primary Key</h3>
+        <p class="card-text">
+          <strong>Rule:</strong> Every column must hold atomic (indivisible) values, no repeating groups are allowed, and each row must be uniquely identifiable.
+        </p>
+        <ul class="check-list">
+          <li><strong>Dataset Check:</strong> All 19 columns in <code>shopping_trends.csv</code> already store single atomic values (e.g., one item, one color, one season per row) with 0 multi-valued cells and 0 duplicate rows.</li>
+          <li><strong>Key Assignment:</strong> <code>Customer ID</code> (1..3900) uniquely identifies every row in the unnormalized dataset, satisfying 1NF.</li>
+          <li><strong>Remaining Issue:</strong> Storing customer demographics, item-category mappings, and transaction details in one table causes update and insertion anomalies.</li>
+        </ul>
+      </div>
+
+      <div id="nf2" class="tab-panel card">
+        <h3 class="card-title">2NF: Eliminating Partial Functional Dependencies</h3>
+        <p class="card-text">
+          <strong>Rule:</strong> Must be in 1NF, and every non-key attribute must be fully functionally dependent on the entire primary key (no partial dependencies on part of a composite key).
+        </p>
+        <ul class="check-list">
+          <li><strong>Composite Key Context:</strong> If a shopping system models orders using a composite key <code>(customer_id, item_id)</code>, customer attributes (<code>age, gender, location, subscription_status</code>) depend only on <code>customer_id</code>, while <code>category</code> depends only on <code>item_id</code>.</li>
+          <li><strong>Decomposition:</strong> We separate <code>CUSTOMERS(customer_id, ...)</code>, <code>ITEMS(item_id, item_name, category)</code>, and <code>TRANSACTIONS(transaction_id, customer_id, item_id, ...)</code> so every non-key attribute depends on its whole table's primary key.</li>
+        </ul>
+      </div>
+
+      <div id="nf3" class="tab-panel card">
+        <h3 class="card-title">3NF: Eliminating Transitive Dependencies &amp; Redundancy</h3>
+        <p class="card-text">
+          <strong>Rule:</strong> Must be in 2NF, and no non-prime attribute may depend transitively on the primary key through another non-prime attribute.
+        </p>
+        <ul class="check-list">
+          <li><strong>Transitive Dependency Removed:</strong> In <code>shopping_trends.csv</code>, <code>transaction_id → item_purchased → category</code> (every "Blouse" is always "Clothing"; every "Sandals" is always "Footwear"). Moving <code>category</code> into <code>CATEGORIES(category_id, category_name)</code> and referencing <code>category_id</code> in <code>ITEMS</code> removes this transitive dependency.</li>
+          <li><strong>Lookup Tables Extracted:</strong> <code>PAYMENT_METHODS</code> (6 methods) and <code>SHIPPING_TYPES</code> (6 shipping modes) prevent spelling inconsistencies and update anomalies.</li>
+          <li><strong>Redundant Column Eliminated:</strong> Across all 3,900 rows, <code>Discount Applied</code> and <code>Promo Code Used</code> have identical values (0 mismatches). Retaining only <code>discount_applied</code> eliminates redundant storage.</li>
+        </ul>
+      </div>
+
+      <div id="rel" class="tab-panel card">
+        <h3 class="card-title">Database Relationships Explained (Viva Summary)</h3>
+        <ul class="check-list">
+          <li><strong>CUSTOMERS (1) ── (N) TRANSACTIONS:</strong> One customer profile can be linked to many purchase transactions via <code>TRANSACTIONS.customer_id</code>.</li>
+          <li><strong>CATEGORIES (1) ── (N) ITEMS:</strong> One product category (e.g., <em>Clothing</em>) groups multiple items (e.g., <em>Blouse, Sweater, Jeans, Shirt</em>) via <code>ITEMS.category_id</code>.</li>
+          <li><strong>ITEMS (1) ── (N) TRANSACTIONS:</strong> One catalog item (e.g., <em>Jewelry</em>, purchased 171 times) appears in many transactions via <code>TRANSACTIONS.item_id</code>.</li>
+          <li><strong>PAYMENT_METHODS (1) ── (N) TRANSACTIONS &amp; CUSTOMERS:</strong> Tracks both the transaction's actual payment method and the customer's preferred payment method via FK references.</li>
+          <li><strong>SHIPPING_TYPES (1) ── (N) TRANSACTIONS:</strong> Links each order to one of the 6 standardized delivery modes (<em>Free Shipping, Standard, Express, Next Day Air, 2-Day Shipping, Store Pickup</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sample Normalized Database Tables (Interactive Search & Filter) -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Live Data Explorer</span>
+        <h2 class="section-title">Sample Database Tables (Search &amp; Filter)</h2>
+        <p class="section-subtitle">
+          Inspect real rows from <code>shopping_trends.csv</code> structured into our normalized relational tables. Search by item, state, color, or Customer ID.
+        </p>
+      </div>
+
+      <div class="filter-bar" style="margin-bottom: 18px;">
+        <div class="filter-group">
+          <label for="dbTableSelect">Normalized Table</label>
+          <select id="dbTableSelect" class="select">
+            <option value="transactions">TRANSACTIONS (3,900 rows)</option>
+            <option value="customers">CUSTOMERS (3,900 rows)</option>
+            <option value="items">ITEMS (25 rows)</option>
+            <option value="categories">CATEGORIES (4 rows)</option>
+            <option value="payments">PAYMENT_METHODS (6 rows)</option>
+            <option value="shipping">SHIPPING_TYPES (6 rows)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dbSearch">Search Records</label>
+          <input id="dbSearch" class="input" type="text" placeholder="Search item, state, color, ID..." />
+        </div>
+        <div class="filter-group">
+          <label for="dbCategoryFilter">Category Filter</label>
+          <select id="dbCategoryFilter" class="select">
+            <option value="All">All Categories</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Footwear">Footwear</option>
+            <option value="Outerwear">Outerwear</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dbSeasonFilter">Season Filter</label>
+          <select id="dbSeasonFilter" class="select">
+            <option value="All">All Seasons</option>
+            <option value="Spring">Spring</option>
+            <option value="Summer">Summer</option>
+            <option value="Fall">Fall</option>
+            <option value="Winter">Winter</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.86rem; color:var(--text-muted);">
+        <span id="dbResultMeta">Showing first 15 matching rows</span>
+        <span class="mono">Source: shopping_trends.csv</span>
+      </div>
+
+      <div class="table-wrap">
+        <table id="dbSampleTable">
+          <thead id="dbTableHead"></thead>
+          <tbody id="dbTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive SQL Queries with Real Dataset Outputs -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">SQL Analytics</span>
+        <h2 class="section-title">Interactive SQL Queries &amp; Verified Outputs</h2>
+        <p class="section-subtitle">
+          Select any query below to view the normalized SQL statement, viva explanation, and live aggregated output calculated directly from all 3,900 rows.
+        </p>
+      </div>
+
+      <div class="sql-layout">
+        <div class="sql-list" id="sqlQueryList"></div>
+
+        <div class="card" style="padding: 24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 class="card-title" id="sqlTitle" style="margin-bottom:0;">SQL Query</h3>
+            <span class="badge badge-success" id="sqlRowBadge">0 rows returned</span>
+          </div>
+          <p class="card-text" id="sqlDesc" style="margin-bottom:14px;"></p>
+
+          <pre class="code-block" id="sqlCode"></pre>
+
+          <h4 style="margin: 18px 0 10px; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);">
+            Query Output (Computed from 3,900 CSV Rows)
+          </h4>
+          <div class="table-wrap">
+            <table>
+              <thead id="sqlResultHead"></thead>
+              <tbody id="sqlResultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff;">Shopping Trends Analytics</strong> · Integrated FSD, DBMS &amp; EDA College Project
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/dataset.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/database.js"></script>
+</body>
+</html>

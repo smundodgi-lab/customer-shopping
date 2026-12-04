@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Trends Analytics — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Consistent Navbar -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">ST</div>
+        <div class="brand-text">
+          <span class="brand-title">Shopping Trends Analytics</span>
+          <span class="brand-sub">FSD · DBMS · EDA Integrated</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="database.html" class="nav-link">Database</a></li>
+        <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">Integrated College Project · FSD + DBMS + EDA</div>
+        <h1 class="hero-title">
+          Shopping Trends <span>Analytics</span>
+        </h1>
+        <p class="hero-desc">
+          An end-to-end retail intelligence platform combining Full-Stack Web Development (FSD), normalized Relational Database Management (DBMS), and Exploratory Data Analysis (EDA) across <strong>3,900 real customer shopping transactions</strong>.
+        </p>
+
+        <div class="hero-cta">
+          <a href="database.html" class="btn btn-primary">Explore Database →</a>
+          <a href="analysis.html" class="btn btn-outline-light">Explore Analysis →</a>
+        </div>
+
+        <div class="hero-pills">
+          <span>● 3,900 Verified Transactions</span>
+          <span>● 3NF Normalized Schema</span>
+          <span>● 13 Interactive Notebook Charts</span>
+        </div>
+      </div>
+
+      <!-- Right-side Analytics Visual -->
+      <div class="hero-visual" aria-label="Live Dataset Snapshot">
+        <div class="hv-header">
+          <div class="hv-dots"><i></i><i></i><i></i></div>
+          <span class="hv-tag">shopping_trends.csv · Live Snapshot</span>
+        </div>
+
+        <div class="hv-kpis">
+          <div class="hv-kpi">
+            <small>Total Transactions</small>
+            <strong>3,900</strong>
+          </div>
+          <div class="hv-kpi">
+            <small>Total Revenue (USD)</small>
+            <strong>$233,081</strong>
+          </div>
+          <div class="hv-kpi">
+            <small>Avg Purchase Amount</small>
+            <strong>$59.76</strong>
+          </div>
+          <div class="hv-kpi">
+            <small>Avg Review Rating</small>
+            <strong>3.75 / 5.0</strong>
+          </div>
+        </div>
+
+        <div class="hv-bars">
+          <div class="hv-bars-title">
+            <span>Category Share (3,900 Orders)</span>
+            <span>Orders</span>
+          </div>
+          <div class="hv-bar-row">
+            <span>Clothing</span>
+            <div class="hv-track"><div class="hv-fill" style="width: 100%"></div></div>
+            <span>1,737</span>
+          </div>
+          <div class="hv-bar-row">
+            <span>Accessories</span>
+            <div class="hv-track"><div class="hv-fill" style="width: 71.4%"></div></div>
+            <span>1,240</span>
+          </div>
+          <div class="hv-bar-row">
+            <span>Footwear</span>
+            <div class="hv-track"><div class="hv-fill" style="width: 34.5%"></div></div>
+            <span>599</span>
+          </div>
+          <div class="hv-bar-row">
+            <span>Outerwear</span>
+            <div class="hv-track"><div class="hv-fill" style="width: 18.7%"></div></div>
+            <span>324</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Problem Statement & Objectives -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Project Foundation</span>
+        <h2 class="section-title">Problem Statement &amp; Project Objectives</h2>
+        <p class="section-subtitle">
+          Bridging raw retail CSV records, normalized relational storage, and visual exploratory insights into one clear, viva-ready analytical web application.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="icon-box">🎯</div>
+          <h3 class="card-title">Problem Statement</h3>
+          <p class="card-text">
+            Retail businesses collect thousands of customer transaction records containing demographic details, product attributes, seasonal preferences, payment channels, and promotional usage. When stored as a single flat file (<code>shopping_trends.csv</code>), the data suffers from attribute redundancy (such as repeating <code>Item Purchased → Category</code> mappings and identical <code>Discount Applied</code> / <code>Promo Code Used</code> flags), lacks relational integrity for structured SQL querying, and hides actionable purchasing trends from decision-makers.
+          </p>
+          <p class="card-text" style="margin-top: 10px;">
+            This project solves that gap by normalizing the dataset into a Third Normal Form (3NF) database model, executing structured SQL queries, and transforming the Jupyter Notebook EDA findings into an interactive browser dashboard.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="icon-box">🚀</div>
+          <h3 class="card-title">Project Objectives</h3>
+          <ul class="check-list">
+            <li><strong>FSD Frontend:</strong> Design a responsive, multi-page analytical web portal using semantic HTML5, modern CSS3, and interactive JavaScript with light/dark themes.</li>
+            <li><strong>DBMS Architecture:</strong> Model an ER diagram, identify functional dependencies and candidate keys, normalize tables up to 3NF, and demonstrate real SQL query outputs.</li>
+            <li><strong>EDA &amp; Visualization:</strong> Recreate all 13 Python notebook visualizations (distributions, category averages, correlation heatmap, IQR boxplot, and seasonal patterns) using Chart.js on real CSV values.</li>
+            <li><strong>Actionable Insights:</strong> Identify top-performing categories, peak revenue seasons, payment preferences, demographic behavior, and promotional anomalies for retail strategy.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset Overview & Verified Statistics -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Dataset Overview</span>
+        <h2 class="section-title">Verified Statistics from <code>shopping_trends.csv</code></h2>
+        <p class="section-subtitle">
+          Every figure below is computed directly from the 3,900 customer transactions inspected in <code>Customer_Shopping_Behavior_Analysis.ipynb</code>.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 24px;">
+        <div class="stat-card">
+          <div class="stat-label">Dataset Shape</div>
+          <div class="stat-value">3,900 × 19</div>
+          <div class="stat-note">0 missing values · 0 duplicate rows</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Customer Age</div>
+          <div class="stat-value">44.07 yrs</div>
+          <div class="stat-note">Range: 18 – 70 · Median: 44.0 · SD: 15.21</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Purchase Amount</div>
+          <div class="stat-value">$59.76</div>
+          <div class="stat-note">Range: $20 – $100 · Median: $60 · SD: $23.69</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Previous Purchases</div>
+          <div class="stat-value">25.35 avg</div>
+          <div class="stat-note">Range: 1 – 50 · Median: 25 · Total: 98,871</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 class="card-title">Categorical Coverage</h3>
+          <ul class="check-list">
+            <li><strong>4 Product Categories:</strong> Clothing (1,737), Accessories (1,240), Footwear (599), Outerwear (324)</li>
+            <li><strong>25 Unique Items &amp; 25 Colors</strong> across 4 sizes (M, L, S, XL)</li>
+            <li><strong>50 US States</strong> (top revenue: Montana at $5,784)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Customer &amp; Payment Mix</h3>
+          <ul class="check-list">
+            <li><strong>Gender Split:</strong> Male 2,652 (68.0%) · Female 1,248 (32.0%)</li>
+            <li><strong>Top Payment Method:</strong> Credit Card (696 orders, $42,567)</li>
+            <li><strong>Subscriptions:</strong> 1,053 Yes (27.0%) · 2,847 No (73.0%)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Seasonal &amp; Promo Highlights</h3>
+          <ul class="check-list">
+            <li><strong>Top Volume Season:</strong> Spring (999 orders, $58,679)</li>
+            <li><strong>Top Revenue Season:</strong> Fall ($60,018, avg $61.56/order)</li>
+            <li><strong>Discounts Applied:</strong> 1,677 Yes (43.0%, all Male) · 2,223 No</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Technology Information -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Architecture &amp; Stack</span>
+        <h2 class="section-title">Integrated Technology Stack</h2>
+        <p class="section-subtitle">
+          Built across three core computer science pillars—Frontend Engineering, Database Systems, and Data Science.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">FSD Frontend</span>
+          <h3 class="card-title" style="margin-top: 12px;">HTML5, CSS3 &amp; Vanilla JS</h3>
+          <p class="card-text">
+            Modular multi-page architecture with separate semantic HTML pages, CSS custom properties for Light/Dark mode, responsive grid layouts, and zero-dependency client-side filtering and search.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-pk">DBMS Layer</span>
+          <h3 class="card-title" style="margin-top: 12px;">Relational Modeling &amp; SQL</h3>
+          <p class="card-text">
+            Normalized 3NF entity design derived from <code>shopping_trends.csv</code> functional dependencies, complete with SVG ER diagram, Primary/Foreign keys, and interactive SQL query results.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge badge-success">EDA &amp; Visualization</span>
+          <h3 class="card-title" style="margin-top: 12px;">Python Notebook + Chart.js</h3>
+          <p class="card-text">
+            Original EDA performed in Python (Pandas, NumPy, Matplotlib, Seaborn) inside <code>Customer_Shopping_Behavior_Analysis.ipynb</code>, faithfully recreated interactively using Chart.js 4.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff;">Shopping Trends Analytics</strong> · Integrated FSD, DBMS &amp; EDA College Project
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

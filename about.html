@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Trends Analytics — About &amp; Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Consistent Navbar -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">ST</div>
+        <div class="brand-text">
+          <span class="brand-title">Shopping Trends Analytics</span>
+          <span class="brand-sub">FSD · DBMS · EDA Integrated</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="database.html" class="nav-link">Database</a></li>
+        <li><a href="analysis.html" class="nav-link">Analysis</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" type="button">🌙 Dark</button>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Subpage Hero -->
+  <header class="hero hero-subpage">
+    <div class="container">
+      <div class="hero-badge">Project Documentation &amp; Credits</div>
+      <h1 class="hero-title">About the <span>Project Team</span></h1>
+      <p class="hero-desc">
+        Meet the contributors behind <strong>Shopping Trends Analytics</strong>, their academic roles across FSD, DBMS, and EDA modules, and the complete technology stack used in this integrated project.
+      </p>
+    </div>
+  </header>
+
+  <!-- Team Members Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; max-width:100%;">
+        <div>
+          <span class="section-eyebrow">Project Team</span>
+          <h2 class="section-title">Team Members, Roll Numbers &amp; Contributions</h2>
+          <p class="section-subtitle">
+            Click <strong>Customize Team Details</strong> below to enter your team members' actual names and roll numbers directly before your viva presentation (saved locally in your browser).
+          </p>
+        </div>
+        <button id="toggleEditTeam" class="btn btn-secondary" type="button">✏️ Customize Team Details</button>
+      </div>
+
+      <!-- Optional Local Customization Form -->
+      <div id="teamEditor" class="card" style="display:none; margin-bottom:24px;">
+        <h3 class="card-title">Update Team Member Info (Saved Locally)</h3>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="filter-group">
+            <label for="m1Name">Member 1 Name (FSD Lead)</label>
+            <input id="m1Name" class="input" type="text" placeholder="Enter Member 1 Name" />
+            <label for="m1Roll" style="margin-top:8px;">Member 1 Roll No.</label>
+            <input id="m1Roll" class="input" type="text" placeholder="e.g., CS2026-001" />
+          </div>
+          <div class="filter-group">
+            <label for="m2Name">Member 2 Name (DBMS Lead)</label>
+            <input id="m2Name" class="input" type="text" placeholder="Enter Member 2 Name" />
+            <label for="m2Roll" style="margin-top:8px;">Member 2 Roll No.</label>
+            <input id="m2Roll" class="input" type="text" placeholder="e.g., CS2026-002" />
+          </div>
+          <div class="filter-group">
+            <label for="m3Name">Member 3 Name (EDA Lead)</label>
+            <input id="m3Name" class="input" type="text" placeholder="Enter Member 3 Name" />
+            <label for="m3Roll" style="margin-top:8px;">Member 3 Roll No.</label>
+            <input id="m3Roll" class="input" type="text" placeholder="e.g., CS2026-003" />
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <button id="saveTeamBtn" class="btn btn-primary" type="button">Save Changes</button>
+          <button id="resetTeamBtn" class="btn btn-secondary" type="button">Reset Placeholders</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="badge">FSD · Frontend Lead</span>
+            <span class="badge badge-pk mono" id="card1Roll">[Roll No: Member 1]</span>
+          </div>
+          <h3 class="card-title" id="card1Name">[Team Member 1 Name]</h3>
+          <p class="card-text" style="margin-bottom:12px;">Full-Stack Web Development &amp; UI/UX Architecture</p>
+          <ul class="check-list">
+            <li>Designed the multi-page HTML5 structure and consistent sticky navigation across all four pages.</li>
+            <li>Built the CSS3 design system with responsive grids, navy-blue gradient hero, and Light/Dark theme persistence.</li>
+            <li>Implemented client-side JavaScript search, multi-attribute filtering, and zero-CORS dataset loading.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="badge badge-fk">DBMS · Database Lead</span>
+            <span class="badge badge-pk mono" id="card2Roll">[Roll No: Member 2]</span>
+          </div>
+          <h3 class="card-title" id="card2Name">[Team Member 2 Name]</h3>
+          <p class="card-text" style="margin-bottom:12px;">Relational Schema, Normalization &amp; SQL Analytics</p>
+          <ul class="check-list">
+            <li>Designed the Entity-Relationship (ER) diagram and decomposed the flat CSV into 3NF relations.</li>
+            <li>Documented Primary Keys, Foreign Keys, Candidate Keys, and Functional Dependencies (including <code>Item → Category</code>).</li>
+            <li>Authored and verified 6 analytical SQL queries with live searchable sample database tables.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="badge badge-success">EDA · Data Science Lead</span>
+            <span class="badge badge-pk mono" id="card3Roll">[Roll No: Member 3]</span>
+          </div>
+          <h3 class="card-title" id="card3Name">[Team Member 3 Name]</h3>
+          <p class="card-text" style="margin-bottom:12px;">Exploratory Data Analysis &amp; Visualization</p>
+          <ul class="check-list">
+            <li>Performed data auditing, cleaning checks, and descriptive statistics in <code>Customer_Shopping_Behavior_Analysis.ipynb</code>.</li>
+            <li>Built all 13 EDA plots (histograms, category/age/season comparisons, correlation matrix, IQR boxplot).</li>
+            <li>Mapped every notebook calculation and finding faithfully into interactive Chart.js dashboards.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technologies & Source Files -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Tools &amp; Artifacts</span>
+        <h2 class="section-title">Technologies Used &amp; Project Files</h2>
+        <p class="section-subtitle">
+          Complete breakdown of languages, libraries, and project artifacts maintained in the repository.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">Technology Stack</h3>
+          <div class="table-wrap" style="margin-top:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Technologies</th>
+                  <th>Purpose in Project</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Frontend (FSD)</strong></td>
+                  <td>HTML5, CSS3, JavaScript (ES6+)</td>
+                  <td>4-page UI, responsive layout, theme toggle, search &amp; filters</td>
+                </tr>
+                <tr>
+                  <td><strong>Visualization</strong></td>
+                  <td>Chart.js 4.4.3</td>
+                  <td>Interactive bar, histogram, doughnut, grouped &amp; radar/heatmap charts</td>
+                </tr>
+                <tr>
+                  <td><strong>Database (DBMS)</strong></td>
+                  <td>SQL (ANSI/MySQL style), ER Modeling</td>
+                  <td>1NF/2NF/3NF normalization, PK/FK constraints, analytical SQL queries</td>
+                </tr>
+                <tr>
+                  <td><strong>EDA Notebook</strong></td>
+                  <td>Python, Pandas, NumPy, Matplotlib, Seaborn</td>
+                  <td>Original notebook cleaning, statistics, correlation &amp; outlier analysis</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Reference Files in Project Folder</h3>
+          <ul class="check-list">
+            <li><code>data/shopping_trends.csv</code> — Original 3,900-row, 19-column customer retail dataset.</li>
+            <li><code>notebook/Customer_Shopping_Behavior_Analysis.ipynb</code> — Original 36-cell Jupyter Notebook with Python EDA outputs.</li>
+            <li><code>index.html</code>, <code>database.html</code>, <code>analysis.html</code>, <code>about.html</code> — Four modular web pages.</li>
+            <li><code>css/styles.css</code> &amp; <code>js/*.js</code> — Separated stylesheets and interactive data modules.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff;">Shopping Trends Analytics</strong> · Integrated FSD, DBMS &amp; EDA College Project
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const KEY = 'sta_team_info';
+      const defaults = {
+        m1Name: '[Team Member 1 Name]', m1Roll: '[Roll No: Member 1]',
+        m2Name: '[Team Member 2 Name]', m2Roll: '[Roll No: Member 2]',
+        m3Name: '[Team Member 3 Name]', m3Roll: '[Roll No: Member 3]'
+      };
+
+      function loadTeam() {
+        let data = defaults;
+        try {
+          const saved = localStorage.getItem(KEY);
+          if (saved) data = { ...defaults, ...JSON.parse(saved) };
+        } catch (e) {}
+        document.getElementById('card1Name').textContent = data.m1Name || defaults.m1Name;
+        document.getElementById('card1Roll').textContent = data.m1Roll ? (data.m1Roll.startsWith('[') ? data.m1Roll : 'Roll No: ' + data.m1Roll) : defaults.m1Roll;
+        document.getElementById('card2Name').textContent = data.m2Name || defaults.m2Name;
+        document.getElementById('card2Roll').textContent = data.m2Roll ? (data.m2Roll.startsWith('[') ? data.m2Roll : 'Roll No: ' + data.m2Roll) : defaults.m2Roll;
+        document.getElementById('card3Name').textContent = data.m3Name || defaults.m3Name;
+        document.getElementById('card3Roll').textContent = data.m3Roll ? (data.m3Roll.startsWith('[') ? data.m3Roll : 'Roll No: ' + data.m3Roll) : defaults.m3Roll;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadTeam();
+        const toggleBtn = document.getElementById('toggleEditTeam');
+        const editor = document.getElementById('teamEditor');
+        toggleBtn.addEventListener('click', () => {
+          editor.style.display = editor.style.display === 'none' ? 'block' : 'none';
+        });
+        document.getElementById('saveTeamBtn').addEventListener('click', () => {
+          const payload = {
+            m1Name: document.getElementById('m1Name').value.trim() || defaults.m1Name,
+            m1Roll: document.getElementById('m1Roll').value.trim() || defaults.m1Roll,
+            m2Name: document.getElementById('m2Name').value.trim() || defaults.m2Name,
+            m2Roll: document.getElementById('m2Roll').value.trim() || defaults.m2Roll,
+            m3Name: document.getElementById('m3Name').value.trim() || defaults.m3Name,
+            m3Roll: document.getElementById('m3Roll').value.trim() || defaults.m3Roll
+          };
+          localStorage.setItem(KEY, JSON.stringify(payload));
+          loadTeam();
+          editor.style.display = 'none';
+        });
+        document.getElementById('resetTeamBtn').addEventListener('click', () => {
+          localStorage.removeItem(KEY);
+          ['m1Name','m1Roll','m2Name','m2Roll','m3Name','m3Roll'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+          loadTeam();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
